@@ -310,10 +310,197 @@
         .safe-area {
             padding-top: env(safe-area-inset-top, 0);
         }
+
+        /* 点击短信可点击 */
+        .notification {
+            cursor: pointer;
+        }
+
+        /* 锁屏隐藏态 */
+        .lock-screen-hidden .wallpaper,
+        .lock-screen-hidden .lock-content,
+        .lock-screen-hidden .notification {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .lock-screen-hidden .notification { transform: translateX(-50%) translateY(-20px); }
+
+        /* ========== 网约车界面 ========== */
+        .ride-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            max-width: 430px;
+            margin: 0 auto;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0d1117;
+            flex-direction: column;
+            z-index: 200;
+            font-family: 'Noto Sans SC', ui-monospace, monospace, sans-serif;
+        }
+        .ride-screen.visible {
+            display: flex;
+        }
+
+        .ride-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            color: #e6edf3;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(13, 17, 23, 0.95);
+            flex-shrink: 0;
+        }
+        .ride-status-bar .right-icons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .ride-map {
+            flex: 1;
+            min-height: 280px;
+            background: #0d1117;
+            position: relative;
+            overflow: hidden;
+        }
+        .ride-map::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(180deg, rgba(22,27,34,0.97) 0%, #0d1117 100%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 24px,
+                    rgba(48,54,61,0.15) 24px,
+                    rgba(48,54,61,0.15) 25px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 24px,
+                    rgba(48,54,61,0.12) 24px,
+                    rgba(48,54,61,0.12) 25px
+                );
+        }
+        .route-line {
+            position: absolute;
+            top: 20%;
+            left: 15%;
+            width: 70%;
+            height: 60%;
+            border: 2px solid #238636;
+            border-radius: 999px;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            box-shadow: 0 0 12px rgba(35, 134, 54, 0.4);
+        }
+        .route-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #238636;
+            box-shadow: 0 0 8px rgba(35, 134, 54, 0.8);
+        }
+        .route-dot.start { top: 18%; left: 12%; }
+        .route-dot.end { bottom: 22%; right: 12%; }
+        .route-dot.car {
+            width: 14px;
+            height: 14px;
+            background: #58a6ff;
+            top: 45%;
+            left: 35%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.05); }
+        }
+
+        .ride-info {
+            padding: 16px 20px;
+            background: rgba(22,27,34,0.98);
+            border-top: 1px solid rgba(48,54,61,0.5);
+        }
+        .ride-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #e6edf3;
+        }
+        .ride-info-row:last-child { margin-bottom: 0; }
+        .ride-info-label { color: #8b949e; font-weight: 400; }
+        .ride-info-value { font-weight: 500; color: #58a6ff; font-variant-numeric: tabular-nums; }
+        .ride-eta { font-size: 18px; font-weight: 600; color: #7ee787; }
+
+        .ride-driver {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(48,54,61,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e6edf3;
+        }
+        .ride-driver-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #30363d 0%, #21262d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #8b949e;
+        }
+        .ride-driver-info { flex: 1; }
+        .ride-driver-name { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+        .ride-driver-car { font-size: 13px; color: #8b949e; }
+
+        /* 隧道/GPS 系统提示 */
+        .nav-toast {
+            position: fixed;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 398px;
+            padding: 12px 16px;
+            background: rgba(22, 27, 34, 0.98);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 10px;
+            color: #e6edf3;
+            font-size: 13px;
+            z-index: 300;
+            opacity: 0;
+            transition: top 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+        .nav-toast.visible {
+            top: 60px;
+            opacity: 1;
+        }
+        .nav-toast-tag {
+            color: #8b949e;
+            font-weight: 500;
+            margin-right: 6px;
+        }
     </style>
 </head>
 <body>
-    <div class="phone-frame">
+    <div class="phone-frame" id="phoneFrame">
         <div class="wallpaper"></div>
 
         <!-- iOS 状态栏 -->
@@ -385,6 +572,51 @@
         </div>
     </div>
 
+    <!-- 网约车乘客界面 -->
+    <div class="ride-screen" id="rideScreen">
+        <div class="ride-status-bar safe-area">
+            <span class="time" id="rideTime">9:41</span>
+            <div class="right-icons">
+                <div class="signal-icon">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="carrier">中国移动</span>
+                <svg width="24" height="12" viewBox="0 0 24 12" fill="currentColor">
+                    <rect x="0" y="2" width="18" height="8" rx="1"/>
+                    <rect x="19" y="1" width="4" height="10" rx="1"/>
+                </svg>
+            </div>
+        </div>
+        <div class="ride-map">
+            <div class="route-line"></div>
+            <div class="route-dot start"></div>
+            <div class="route-dot end"></div>
+            <div class="route-dot car"></div>
+        </div>
+        <div class="ride-info">
+            <div class="ride-info-row">
+                <span class="ride-info-label">距离目的地</span>
+                <span class="ride-info-value">1.5 公里</span>
+            </div>
+            <div class="ride-info-row">
+                <span class="ride-info-label">预计剩余时间</span>
+                <span class="ride-eta" id="rideEta">3:00</span>
+            </div>
+            <div class="ride-driver">
+                <div class="ride-driver-avatar">张</div>
+                <div class="ride-driver-info">
+                    <div class="ride-driver-name">师傅：张师傅</div>
+                    <div class="ride-driver-car">黑色 SUV</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航隧道提示 -->
+    <div class="nav-toast" id="navToast">
+        <span class="nav-toast-tag">[导航]</span> 即将进入隧道，GPS 信号可能变弱...
+    </div>
+
     <script>
         // 更新时间显示
         function updateTime() {
@@ -417,6 +649,62 @@
         setTimeout(() => {
             document.getElementById('embassyNotification').classList.add('visible');
         }, 5000);
+
+        // 网约车界面：点击短信跳转
+        const phoneFrame = document.getElementById('phoneFrame');
+        const rideScreen = document.getElementById('rideScreen');
+        const rideEta = document.getElementById('rideEta');
+        const rideTimeEl = document.getElementById('rideTime');
+        const navToast = document.getElementById('navToast');
+        const embassyNotification = document.getElementById('embassyNotification');
+
+        const TOTAL_SECONDS = 180;
+        let countdownRemaining = TOTAL_SECONDS;
+        let countdownInterval = null;
+        let tunnelToastShown = false;
+
+        function showRideScreen() {
+            phoneFrame.classList.add('lock-screen-hidden');
+            rideScreen.classList.add('visible');
+            updateRideTime();
+            setInterval(updateRideTime, 1000);
+            startCountdown();
+        }
+
+        function updateRideTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const hour12 = hours % 12 || 12;
+            rideTimeEl.textContent = `${hour12}:${minutes.toString().padStart(2, '0')}`;
+        }
+
+        function formatEta(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function startCountdown() {
+            countdownRemaining = TOTAL_SECONDS;
+            rideEta.textContent = formatEta(countdownRemaining);
+            tunnelToastShown = false;
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                countdownRemaining--;
+                rideEta.textContent = formatEta(countdownRemaining);
+                if (countdownRemaining <= 150 && !tunnelToastShown) {
+                    tunnelToastShown = true;
+                    navToast.classList.add('visible');
+                    setTimeout(() => navToast.classList.remove('visible'), 5000);
+                }
+                if (countdownRemaining <= 0) clearInterval(countdownInterval);
+            }, 1000);
+        }
+
+        embassyNotification.addEventListener('click', () => {
+            if (!rideScreen.classList.contains('visible')) showRideScreen();
+        });
     </script>
 </body>
 </html>
